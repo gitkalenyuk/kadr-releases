@@ -2,6 +2,22 @@
 
 What changed in the latest version of Kadr. More on the official website: https://kadr.uk/
 
+## [1.2.6] - 2026-12-01
+
+### Added
+
+- **Antigravity CLI & live subscription limits**: Connect Antigravity CLI, choose models and reasoning effort for the main agent and helpers, and let the assistant search YouTube through Antigravity. The AI chat's limits bar now tracks Antigravity's 5-hour and weekly quotas live (automatically switching between Gemini/Orchestrator and Claude/GPT pools), showing this run's usage, this project's usage, and a video forecast.
+- **Native 4K project canvases**: Create `16:9` (`3840×2160`) and `9:16` (`2160×3840`) timelines from Home, switch between 1080p and 4K in the Player or Inspector, and export 4K projects in 4K by default.
+- **Channel music source controls**: Allow or block each music source explicitly per channel profile (Local & YouTube Audio Library, Kadr's generated music, Epidemic Sound, free online music), even with no pinned folders. AI agents no longer change or replace existing timeline music unless you ask.
+- **Editable bug-report attachments**: Add or replace the project file, AI chat, logs, system diagnostics, and screenshots when editing a bug report that has not been opened yet.
+- **Multilingual template search & «Universal» category**: Expanded template search across Ukrainian, Russian, and English terms with a dedicated «Universal» category in the library.
+
+### Fixed
+
+- **Cleaner watermark & logo removal without extra tracks**: Watermark covers now stay inside each clip with **0 extra timeline tracks**, a clean-background guard so empty scenery is never blurred, four explicit modes (**Crop + frames** default, **Crop only**, **Spot blur**, **Off**), and complete opt-out when turned off.
+- **Helper concurrency & stability**: Parallel helper count strictly respects your «max at once» limit, eliminating overload crashes during parallel runs.
+- **Editor responsiveness & compatibility**: Smoother timeline playhead and scrolling responsiveness, smaller installers and binaries, and cleaner compatibility on Windows and macOS.
+
 ## [1.2.3] - 2026-11-24
 
 ### Added
@@ -16,22 +32,3 @@ What changed in the latest version of Kadr. More on the official website: https:
 - The AI panel's edge can be grabbed and dragged again; double-click returns its usual width. Every panel divider is easier to catch.
 - The «Big job» estimate card can be closed (its ✕ was pushed off the panel) and stays closed for the chat.
 - The timeline toolbar no longer pushes «Hide timeline» out of the window when the AI panel is docked.
-
-## [1.2.2] - 2026-11-23
-
-### Added
-
-- Home shows which projects wait for an export: «AI finished — not exported» / «AI stopped — not exported» badges (when, why, changed since the last export in the tooltip) and a «Not exported» filter.
-- Template preview without the timeline (Library → Templates): a click plays the template full size in the player in your project's format; «+ Add» or the round «+» on the card puts it on the timeline. Dragging works as before.
-- Music folders per channel (Settings → AI assistant → Channel profiles → Music folders): pin your music folders or packs to a channel, optionally with Kadr's own music; the AI takes that channel's music only from them, Check project warns about other tracks, and Library → Audio → Music has «This channel's music».
-- Your own keys for sources that work without one (DigitalNZ, Imgflip) with your account's limits; every footage source shows its active limit, today's requests and what the provider reported; «Check connection» tests a key for free where the provider allows it.
-- Bright Data as a paid web search next to Brave and SerpApi (estimate first, counted in the daily spending limit).
-- Experimental — Apify in Live data: with your own Apify token the AI can look up Google News, Google Search, YouTube and Reddit for a video's topic; every run is estimated, capped and counted in the daily spending limit.
-
-### Fixed
-
-- DVIDS and NARA keys that work outside Kadr now work in Kadr (DVIDS 403, NARA answering a web page).
-- Limits for AI agents (Settings → Footage) keep your values across updates and restarts, also when another Kadr process writes the settings; each limit says whether it is your value or Kadr's default.
-- YouTube downloads: when Chrome locks its cookies, public videos download without them and Settings → Footage → Cookies says so; removed, private or age-gated videos and YouTube's bot check fail at once with the real reason instead of retrying for many minutes. Updating yt-dlp works while it runs.
-- The AI chat with Codex no longer fails on every turn after you added Kadr's MCP to Codex's own config; a thread Codex can't resume restarts by itself with the chat's recap; a kadr-mcp removed by antivirus shows one card saying how to restore it.
-- macOS: Kadr no longer closes when several AI chats analyse footage (face detection) at the same time; each local model is loaded once and shared.
