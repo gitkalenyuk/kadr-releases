@@ -2,6 +2,13 @@
 
 What changed in the latest version of Kadr. More on the official website: https://kadr.uk/
 
+## [1.2.7] - 2026-12-02
+
+### Added
+
+- **Experimental token & context optimization**: Reduce AI subscription quota usage across Claude Code, Antigravity CLI, Codex, Gemini CLI, and OpenCode via four independent opt-in controls under **Settings → Experimental → Token & context optimization** (all off by default): session rotation with compact structured handoffs, prompt caching & deduplicated system/MCP instructions, compact tool outputs & downscaled preview images, and slim specialized helper roles (vision check, footage, templates, audio, section) plus helper-model routing for split-into-parts runs.
+- **Proxy pool for footage sources & yt-dlp**: Configure HTTP, HTTPS, SOCKS5, and SOCKS5h proxies under **Settings → Footage → Proxy pool** with OS-encrypted credential storage, one-click latency/connectivity tests, automatic failover/rotation, and per-source or yt-dlp-specific routing.
+
 ## [1.2.6] - 2026-12-01
 
 ### Added
@@ -17,18 +24,3 @@ What changed in the latest version of Kadr. More on the official website: https:
 - **Cleaner watermark & logo removal without extra tracks**: Watermark covers now stay inside each clip with **0 extra timeline tracks**, a clean-background guard so empty scenery is never blurred, four explicit modes (**Crop + frames** default, **Crop only**, **Spot blur**, **Off**), and complete opt-out when turned off.
 - **Helper concurrency & stability**: Parallel helper count strictly respects your «max at once» limit, eliminating overload crashes during parallel runs.
 - **Editor responsiveness & compatibility**: Smoother timeline playhead and scrolling responsiveness, smaller installers and binaries, and cleaner compatibility on Windows and macOS.
-
-## [1.2.3] - 2026-11-24
-
-### Added
-
-- Long videos in parts: the brief's «Length» is now a slider (seconds to hours) with «Split into parts» — minutes per part and how many AI agents work at once. The AI prepares the script, narration and style first, then every agent edits only its own part (the one that finishes takes the next), and one agent checks the whole video at the end and adds the sound, music and captions for all of it.
-- Clean found footage: Kadr finds other channels' text in found videos (logos, tickers, lower thirds, subtitles, clocks), follows it as it moves, zooms in slightly, crops it out, strongly blurs what is left or puts a text-heavy clip into a frame template with your own caption, then checks again — the AI can't export while foreign text is still readable. On by default for the AI (Settings → Footage); by hand: right-click a clip → «Clean found footage».
-- Expand any panel to the whole window — library, player, inspector, timeline or the AI chat: the button in its corner, a double-click on its header or Ctrl+Shift+F; Esc brings it back.
-
-### Fixed
-
-- Pop-ups no longer jump or close while you drag their sliders (the brief's template shares, anchored graphics and others).
-- The AI panel's edge can be grabbed and dragged again; double-click returns its usual width. Every panel divider is easier to catch.
-- The «Big job» estimate card can be closed (its ✕ was pushed off the panel) and stays closed for the chat.
-- The timeline toolbar no longer pushes «Hide timeline» out of the window when the AI panel is docked.
