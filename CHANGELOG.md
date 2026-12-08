@@ -2,14 +2,15 @@
 
 What changed in the latest version of Kadr. More on the official website: https://kadr.uk/
 
-## [1.2.8] - 2026-12-04
-
-### Added
-
-- **Native Go 3D Modeling & Studio Rendering («3D Models»)**: Built-in Go PBR 3D engine with 32 animated presets (gears, jet turbine, AI microchip, rocket, quantum core, DNA helix, golden coins, extruded Cyrillic/Latin 3D text), `.glb` import, CSG booleans, 5 studio lighting rigs, Explode & Wireframe sliders, and a live 3D Pipe-DSL script editor inside the Inspector plus dedicated Brief & Library controls.
-- **304 3D Stage Blueprints & Custom `user.*` Templates**: Browse 304 built-in 2.5D/3D Stage scenes (including 24 new PBR 3D-model blueprints) with animated hover previews, drag-and-drop to the timeline, topic-matched **Auto-OK** selection, and AI-authored reusable `user.*` Stage templates.
-- **Final Polish pass («Шліфування» / `/шліфуй`)**: Optional last-pass checkbox in the AI Brief (and `/шліфуй` or `/polish` in AI chat) that runs after assembly to tighten shot pacing, sync titles and captions to spoken words, swap weak stock imagery for relevant visuals or AI art, balance music ducking, verify transitions, and run QA.
+## [1.2.9] - 2026-12-08
 
 ### Fixed
 
-- **Ukrainian Brief label for Polish**: Disambiguated `"Polish@@brief"` from the language name so the Final Polish toggle displays as **«Шліфування»** instead of «Польська», and unified conflicting Stage/motion keys across all 11 supported languages.
+- **MCP HTTP gateway & long-operation stability**: Fixed MCP HTTP gateway response framing (`InvalidHTTPResponse`) and added SSE keep-alive progress pings during long tool calls (imports, footage cleaning, 3D rendering, TTS, exports) so AI sessions do not drop mid-task.
+- **Memory relief & non-blocking media pipeline**: Released cached map geodata, GPU LUT/graphic/video/plane caches, and unused Go heap under RAM pressure and after export; moved footage imports and clip cleaning off global project locks with queue backpressure.
+- **OpenSpeaker `tts.voice.add` & keyboard layout hotkeys**: Verified OpenSpeaker server health before saving custom voices with clear error reporting; resolved keyboard shortcuts reliably across Cyrillic and Latin layouts via `e.key` + `e.code` fallback.
+- **Final Polish & 3D edit assembly**: Fixed `edit.assemble` target resolution, Stage/3D blueprint registration, clip-wrap motion cleanup, and graphic timing alignment.
+
+### Improved
+
+- **Antigravity quota efficiency**: Compacted helper prompts, added compact contact-sheet frame inspection (`preview.contact_sheet` `times` parameter with adaptive downscaling), trimmed MCP tool outputs, and removed duplicate instructions to reduce weekly quota burn.
